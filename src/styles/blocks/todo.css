@@ -45,7 +45,7 @@
   }
 
   &:active {
-    scale: (1.05);
+    transform: scale(1.05);
   }
 
   &:not(.is-visible) {
@@ -71,7 +71,7 @@
   color: var(--color-gray-4);
 }
 
-@media (max-width: 500px) {
+@media (width <= 500px) {
   .todo {
     width: 310px;
   }

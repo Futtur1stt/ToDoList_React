@@ -5,7 +5,7 @@ body {
   align-items: center;
   min-height: 100vh;
   padding: 100px 30px;
-  font-family: "Inter", sans-serif;
+  font-family: Inter, sans-serif;
   background-color: var(--color-gray-1);
 }
 
@@ -21,7 +21,7 @@ button {
   transition-duration: 0s !important;
 }
 
-@media (max-width: 500px) {
+@media (width < 500px) {
   body {
     padding: 40px 15px;
   }
