@@ -1,13 +1,26 @@
 const TodoItem = props => {
-  const { className = '', id, title, isDone } = props
+  const { className = '', id, title, isDone, onDeleteTaskButtonClick, onTaskCompleteChange } = props
 
   return (
     <li className={`todo-item ${className}`}>
-      <input className="todo-item__checkbox" id={id} type="checkbox" checked={isDone} readOnly />
+      <input
+        className="todo-item__checkbox"
+        id={id}
+        type="checkbox"
+        checked={isDone}
+        onChange={({ target }) => onTaskCompleteChange(id, target.checked)}
+      />
       <label className="todo-item__label" htmlFor={id}>
         {title}
       </label>
-      <button className="todo-item__delete-button" aria-label="Delete" title="Delete">
+      <button
+        className="todo-item__delete-button"
+        aria-label="Delete"
+        title="Delete"
+        onClick={() => {
+          onDeleteTaskButtonClick(id)
+        }}
+      >
         <svg
           width="20"
           height="20"
