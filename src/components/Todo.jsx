@@ -3,6 +3,7 @@ import AddTaskForm from './AddTaskForm'
 import SearchTaskForm from './SearchTaskForm'
 import TodoInfo from './TodoInfo'
 import TodoList from './TodoList'
+import Button from './Button'
 
 const Todo = () => {
   const [tasks, setTasks] = useState(() => {
@@ -12,10 +13,7 @@ const Todo = () => {
       return JSON.parse(savedTasks)
     }
 
-    return [
-      { id: 'task-1', title: 'Learn JS', isDone: true },
-      { id: 'task-2', title: 'Learn React', isDone: false },
-    ]
+    return []
   })
 
   const [newTaskTitle, setNewTaskTitle] = useState('')
@@ -83,6 +81,7 @@ const Todo = () => {
         done={tasks.filter(({ isDone }) => isDone).length}
         onDeleteAllButtonClick={deleteAllTasks}
       />
+      <Button>Show first incomplete task</Button>
       <TodoList
         tasks={tasks}
         filteredTasks={filteredTasks}
