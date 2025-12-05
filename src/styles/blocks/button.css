@@ -4,6 +4,7 @@
   align-items: center;
   height: var(--input-height);
   padding: 12px;
+  margin-left: 12px;
   color: var(--color-gray-1);
   background-color: var(--color-dark-2);
   border: 1px solid var(--color-dark-2);
