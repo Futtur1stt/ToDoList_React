@@ -1,8 +1,13 @@
-import { memo } from 'react'
+import { memo, useMemo, useContext } from 'react'
+import { TasksContext } from '@/context/TasksContext'
 
-const TodoInfo = props => {
-  const { total, done, onDeleteAllButtonClick } = props
+const TodoInfo = () => {
+  const { tasks, deleteAllTasks } = useContext(TasksContext)
 
+  const total = tasks.length
+  const done = useMemo(() => {
+    return tasks.filter(({ isDone }) => isDone).length
+  }, [tasks])
   const hasTasks = total > 0
 
   return (
@@ -11,7 +16,7 @@ const TodoInfo = props => {
         Completed: {done} / Total: {total}
       </div>
       {hasTasks && (
-        <button className="todo__delete-all-button" type="button" onClick={onDeleteAllButtonClick}>
+        <button className="todo__delete-all-button" type="button" onClick={deleteAllTasks}>
           Delete All
         </button>
       )}
