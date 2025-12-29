@@ -3,8 +3,3 @@ import './fonts.css'
 import './variables.css'
 import './utils.css'
 import './globals.css'
-
-import './blocks/button.css'
-import './blocks/field.css'
-import './blocks/todo.css'
-import './blocks/todo-item.css'
