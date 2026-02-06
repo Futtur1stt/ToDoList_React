@@ -66,6 +66,10 @@
   color: var(--color-gray-4);
 }
 
+.noLeftMargin {
+  margin-left: 0 !important;
+}
+
 @media (width <= 500px) {
   .todo {
     width: 310px;

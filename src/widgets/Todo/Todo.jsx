@@ -17,6 +17,7 @@ const Todo = () => {
       <SearchTaskForm styles={styles} />
       <TodoInfo styles={styles} />
       <Button
+        className={styles.noLeftMargin}
         onClick={() => {
           firstIncompleteTaskRef.current?.scrollIntoView({ behaviour: 'smooth' })
         }}
